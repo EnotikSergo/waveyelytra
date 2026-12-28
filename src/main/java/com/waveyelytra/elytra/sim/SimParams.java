@@ -14,4 +14,5 @@ public final class SimParams {
 	public float idleFlutter = 0.004F;
 	public float maxBendCos = (float) Math.cos(Math.toRadians(18.0));
 	public float scale = 1.0F;
+	public float thickness = 1.0F;
 }

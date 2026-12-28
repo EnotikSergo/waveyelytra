@@ -7,6 +7,8 @@
   "waveyelytra.options.enabled.tooltip": "Replace the vanilla elytra with the 3D wings that have physics. Off draws the flat vanilla elytra.",
   "waveyelytra.options.wingScale": "Wing Size",
   "waveyelytra.options.wingScale.tooltip": "1.00 is the vanilla size.",
+  "waveyelytra.options.thickness": "Wing Thickness",
+  "waveyelytra.options.thickness.tooltip": "How thick the wings are. 1.00 is one vanilla pixel per side. Lower it for HD elytra textures.",
   "waveyelytra.options.meshQuality": "Segments",
   "waveyelytra.options.meshQuality.tooltip": "How many bendable segments each wing has.",
   "waveyelytra.options.meshQuality.0": "Low (6)",

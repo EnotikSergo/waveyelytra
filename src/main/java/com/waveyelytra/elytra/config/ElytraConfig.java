@@ -25,6 +25,7 @@ public final class ElytraConfig {
 	public boolean helicopter = false;
 	public boolean helicopterSound = true;
 	public float wingScale = 1.0F;
+	public float thickness = 1.0F;
 	public float stiffness = 0.35F;
 	public float wingWeight = 1.0F;
 	public float airDrag = 0.25F;
@@ -77,6 +78,7 @@ public final class ElytraConfig {
 
 	private void sanitize() {
 		wingScale = clamp(wingScale, 0.5F, 2.0F);
+		thickness = clamp(thickness, 0.1F, 2.0F);
 		stiffness = clamp(stiffness, 0.0F, 1.0F);
 		wingWeight = clamp(wingWeight, 0.0F, 2.0F);
 		airDrag = clamp(airDrag, 0.0F, 1.0F);
@@ -89,6 +91,7 @@ public final class ElytraConfig {
 
 	public void apply(SimParams params) {
 		params.scale = wingScale;
+		params.thickness = thickness;
 		params.stiffness = stiffness;
 		params.gravity = SimParams.BASE_GRAVITY * wingWeight;
 		params.aeroStrength = airDrag;

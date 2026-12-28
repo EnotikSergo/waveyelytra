@@ -7,6 +7,8 @@
   "waveyelytra.options.enabled.tooltip": "Заменять ванильные элитры объёмными крыльями с физикой. Выключено — обычные плоские элитры.",
   "waveyelytra.options.wingScale": "Размер крыльев",
   "waveyelytra.options.wingScale.tooltip": "1.00 — ванильный размер.",
+  "waveyelytra.options.thickness": "Толщина крыльев",
+  "waveyelytra.options.thickness.tooltip": "Насколько толстые крылья. 1.00 — один ванильный пиксель на сторону. Уменьшите для HD-текстур элитр.",
   "waveyelytra.options.meshQuality": "Сегменты",
   "waveyelytra.options.meshQuality.tooltip": "Сколько гнущихся сегментов у каждого крыла.",
   "waveyelytra.options.meshQuality.0": "Мало (6)",

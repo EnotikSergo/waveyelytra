@@ -3,8 +3,10 @@
 	"package": "com.waveyelytra.elytra.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"DynamicTextureMixin",
 		"EquipmentLayerRendererAccessor",
 		"LocalPlayerMixin",
+		"TextureManagerAccessor",
 		"WingsLayerMixin"
 	],
 	"injectors": {

@@ -26,6 +26,7 @@ public final class WaveyElytraConfigScreen extends OptionsSubScreen {
 		this.list.addSmall(
 				bool("enabled", c.enabled, v -> c.enabled = v),
 				slider("wingScale", c.wingScale, 0.5F, 2.0F, 0.05F, "%.2f", v -> c.wingScale = v),
+				slider("thickness", c.thickness, 0.1F, 2.0F, 0.05F, "%.2f", v -> c.thickness = v),
 				quality(c),
 				bool("helicopter", c.helicopter, v -> c.helicopter = v),
 				bool("helicopterSound", c.helicopterSound, v -> c.helicopterSound = v));

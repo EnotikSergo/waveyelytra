@@ -20,6 +20,7 @@ Since WaveyElytra is purely visual and fully client-side, it works on any server
 - Every opaque pixel on the edge has side faces, so the wing is visible from the side instead of being a thin panel
 - The shoulders and the inner edge of the wing are drawn just like on the vanilla texture
 - The shape comes from the texture itself, so custom elytra and profile capes render without holes along the edges
+- HD textures (128x64, 256x128 and up) are supported: the model is built at the texture resolution, up to 8x
 
 ### On the Ground
 
@@ -55,7 +56,7 @@ Since WaveyElytra is purely visual and fully client-side, it works on any server
 
 - Turn the mod on and off: when disabled, the vanilla elytra come back
 - Helicopter mode and helicopter sound
-- Wing size
+- Wing size and wing thickness
 - Stiffness, weight, air drag, flutter and maximum bend of the wings
 - Number of wing segments
 - Simulation range and simplification range for other players

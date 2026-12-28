@@ -72,6 +72,7 @@ public final class WingRenderer {
 		int dyeColor = DyedItemColor.getOrDefault(stack, 0);
 		boolean glint = stack.hasFoil();
 		float scale = SimulationManager.get().params().scale;
+		float thickness = SimulationManager.get().params().thickness;
 
 		int order = 0;
 		for (EquipmentClientInfo.Layer layer : layers) {
@@ -80,14 +81,11 @@ public final class WingRenderer {
 				continue;
 			}
 			Identifier texture = layer.usePlayerTexture() && playerTexture != null ? playerTexture : texture(layer);
-			RenderType renderType = RenderTypes.armorCutoutNoCull(texture);
+			RenderType renderType = glint ? RenderTypes.armorCutoutNoCullGlint(texture) : RenderTypes.armorCutoutNoCull(texture);
 			Geometry geometry = POOL[poolIndex];
 			poolIndex = (poolIndex + 1) % POOL.length;
-			geometry.set(sim, WingMask.forTexture(texture), partialTick, state, scale, light, color);
+			geometry.set(sim, WingMask.forTexture(texture), partialTick, state, scale, thickness, light, color);
 			collector.order(order++).submitCustomGeometry(poseStack, renderType, geometry);
-			if (glint) {
-				collector.order(order++).submitCustomGeometry(poseStack, RenderTypes.armorEntityGlint(), geometry);
-			}
 			glint = false;
 		}
 		return true;
@@ -131,10 +129,11 @@ public final class WingRenderer {
 		private float crouch;
 		private float extraLeft, extraRight, heli, rigid;
 		private float scale;
+		private float thickness;
 		private int light;
 		private int color;
 
-		void set(WingSimulation sim, WingMask mask, float partialTick, AvatarRenderState state, float scale, int light,
+		void set(WingSimulation sim, WingMask mask, float partialTick, AvatarRenderState state, float scale, float thickness, int light,
 				int color) {
 			this.sim = sim;
 			this.mask = mask;
@@ -150,6 +149,7 @@ public final class WingRenderer {
 			this.heli = sim.pose.heli(partialTick);
 			this.rigid = sim.pose.rigid(partialTick);
 			this.scale = scale;
+			this.thickness = thickness;
 			this.light = light;
 			this.color = color;
 		}
@@ -158,7 +158,7 @@ public final class WingRenderer {
 		public void render(PoseStack.Pose pose, VertexConsumer buffer) {
 			if (sim != null) {
 				WingMeshBuilder.build(sim, mask, partialTick, rotX, rotY, rotZ, crouch, flap, sweep, extraLeft, extraRight, heli,
-						rigid, scale, pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
+						rigid, scale, thickness, pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
 			}
 		}
 	}
