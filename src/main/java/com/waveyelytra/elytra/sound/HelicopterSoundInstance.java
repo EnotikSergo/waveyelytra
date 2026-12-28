@@ -6,7 +6,6 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 
 import com.waveyelytra.elytra.ElytraClient;
 import com.waveyelytra.elytra.config.ElytraConfig;
@@ -55,7 +54,7 @@ public final class HelicopterSoundInstance extends AbstractTickableSoundInstance
 		}
 		pitch = 1.0F;
 		float speed = (float) player.getDeltaMovement().lengthSqr();
-		volume = Mth.clamp(0.3F + speed / 4.0F, 0.3F, 1.0F);
+		volume = Math.clamp(0.3F + speed / 4.0F, 0.3F, 1.0F);
 		if (time < DELAY) {
 			volume = 0.0F;
 		} else if (time < DELAY * 2) {

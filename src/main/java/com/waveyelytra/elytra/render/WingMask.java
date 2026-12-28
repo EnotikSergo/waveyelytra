@@ -21,9 +21,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.ReloadableTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.Util;
@@ -51,7 +50,7 @@ public final class WingMask {
 
 	private static final class Entry {
 		WingMask mask;
-		AbstractTexture source;
+		TextureHandle source;
 		boolean fromResource;
 		boolean pending;
 		long retryAt;
@@ -80,8 +79,10 @@ public final class WingMask {
 		return entry.mask != null ? entry.mask : fallback();
 	}
 
-	private static AbstractTexture registered(Identifier texture) {
-		return ((TextureManagerAccessor) Minecraft.getInstance().getTextureManager()).waveyelytra$getByPath().get(texture);
+	private static TextureHandle registered(Identifier texture) {
+		TextureManager manager = Minecraft.getInstance().getTextureManager();
+		return ((TextureManagerAccessor) manager).waveyelytra$getByPath().containsKey(texture)
+				? manager.getTexture(texture) : null;
 	}
 
 	private static void resolve(Identifier texture, Entry entry) {
@@ -91,15 +92,9 @@ public final class WingMask {
 			entry.mask = orFallback(readResource(texture, resource.get()));
 			return;
 		}
-		AbstractTexture loaded = registered(texture);
-		if (loaded == null || loaded instanceof ReloadableTexture) {
+		TextureHandle loaded = registered(texture);
+		if (loaded == null) {
 			entry.retryAt = Util.getMillis() + RETRY_MS;
-			return;
-		}
-		if (loaded instanceof DynamicTexture dynamic && dynamic.getPixels() != null && !dynamic.getPixels().isClosed()) {
-			NativeImage pixels = dynamic.getPixels();
-			entry.mask = orFallback(fromPixels(pixels.getWidth(), pixels.getHeight(), (x, y) -> pixels.getPixel(x, y) >>> 24));
-			entry.source = loaded;
 			return;
 		}
 		if (!readBack(texture, loaded, entry)) {
@@ -111,10 +106,10 @@ public final class WingMask {
 		}
 	}
 
-	private static boolean readBack(Identifier texture, AbstractTexture loaded, Entry entry) {
+	private static boolean readBack(Identifier texture, TextureHandle loaded, Entry entry) {
 		GpuTexture gpu;
 		try {
-			gpu = loaded.getTexture();
+			gpu = loaded.textureView().texture();
 		} catch (IllegalStateException e) {
 			return false;
 		}
@@ -129,7 +124,8 @@ public final class WingMask {
 		GpuBuffer buffer = device.createBuffer(() -> "WaveyElytra wing mask " + texture,
 				GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, (long) w * h * stride);
 		entry.pending = true;
-		device.createCommandEncoder().copyTextureToBuffer(gpu, buffer, 0L, () -> {
+		device.createCommandEncoder().copyTextureToBuffer(gpu, buffer, 0L, 0);
+		RenderSystem.queueFencedTask(() -> {
 			try (GpuBufferSlice.MappedView view = buffer.map(true, false)) {
 				ByteBuffer data = view.data();
 				entry.mask = orFallback(fromPixels(w, h, (x, y) -> data.get((y * w + x) * stride + 3) & 0xFF));
@@ -141,7 +137,7 @@ public final class WingMask {
 				entry.pending = false;
 				buffer.close();
 			}
-		}, 0);
+		});
 		return true;
 	}
 

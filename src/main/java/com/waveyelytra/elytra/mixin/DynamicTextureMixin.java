@@ -5,21 +5,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureResources;
 
-@Mixin(DynamicTexture.class)
+@Mixin(TextureResources.class)
 public abstract class DynamicTextureMixin {
-	@ModifyArg(method = "createTexture(Ljava/util/function/Supplier;)V", at = @At(value = "INVOKE",
+	@ModifyArg(method = "from2dImage(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/platform/NativeImage;Lcom/mojang/renderpearl/api/textures/GpuSampler;)Lnet/minecraft/client/renderer/texture/TextureResources;", at = @At(value = "INVOKE",
 			target = "Lcom/mojang/renderpearl/api/device/GpuDevice;createTexture(Ljava/util/function/Supplier;ILcom/mojang/renderpearl/api/GpuFormat;IIII)Lcom/mojang/renderpearl/api/textures/GpuTexture;"),
 			index = 1)
-	private int waveyelytra$readableFromSupplier(int usage) {
-		return usage | GpuTexture.USAGE_COPY_SRC;
-	}
-
-	@ModifyArg(method = "createTexture(Ljava/lang/String;)V", at = @At(value = "INVOKE",
-			target = "Lcom/mojang/renderpearl/api/device/GpuDevice;createTexture(Ljava/lang/String;ILcom/mojang/renderpearl/api/GpuFormat;IIII)Lcom/mojang/renderpearl/api/textures/GpuTexture;"),
-			index = 1)
-	private int waveyelytra$readableFromLabel(int usage) {
+	private static int waveyelytra$readable(int usage) {
 		return usage | GpuTexture.USAGE_COPY_SRC;
 	}
 }
